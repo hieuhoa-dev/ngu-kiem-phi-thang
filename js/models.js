@@ -119,9 +119,11 @@ NK.makeHero=()=>{
 /* Dải lụa mô phỏng Verlet, tính trong hệ tương đối của nhân vật */
 NK.Silk=class{constructor(n,len,w,mat){this.n=n;this.d=len/(n-1);this.w=w;this.P=[];this.O=[];for(let i=0;i<n;i++){this.P.push(V(0,0,i*this.d));this.O.push(V(0,0,i*this.d));}
     const g=new THREE.BufferGeometry(),uv=[],id=[];for(let i=0;i<n;i++){uv.push(0,i/(n-1),1,i/(n-1));if(i<n-1)id.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);}this.a=new THREE.Float32BufferAttribute(new Float32Array(n*6),3);g.setAttribute('position',this.a);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(id);this.m=new THREE.Mesh(g,mat);this.m.frustumCulled=false;}
-  step(root,dt,t,wind,dx,dy,seed,side){const{P,O,n,d}=this;dt=Math.min(dt,.033);P[0].copy(root);for(let i=1;i<n;i++){const p=P[i],o=O[i],vx=(p.x-o.x)*.94,vy=(p.y-o.y)*.94,vz=(p.z-o.z)*.94;o.copy(p);const f=i/n;
+  step(root,dt,t,wind,dx,dy,seed,side){const{P,O,n,d}=this;dt=Math.min(dt,.033);P[0].copy(root);for(let i=1;i<n;i++){const p=P[i],o=O[i],vx=(p.x-o.x)*.94,vy=(p.y-o.y)*.94,vz=(p.z-o.z)*.94;o.copy(p);o.x-=dx*.9;o.y-=dy*.9;/* dời cả vị trí cũ, tránh tích lũy vận tốc ảo */const f=i/n;
       p.x+=vx-dx*.9+Math.sin(t*5.2+seed-i*.45)*9*f*dt*dt*wind;p.y+=vy-dy*.9+(Math.sin(t*4.1+seed*2-i*.55)*11*f-3.2)*dt*dt*wind;p.z+=vz+16*wind*dt*dt;}
     for(let k=0;k<4;k++)for(let i=1;i<n;i++){const a=P[i-1],b=P[i],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,l=Math.hypot(x,y,z)||1e-4,c=(l-d)/l*(i===1?1:.5);b.x-=x*c;b.y-=y*c;b.z-=z*c;if(i>1){a.x+=x*c;a.y+=y*c;a.z+=z*c;}}
+    // chặn cứng độ dài từng đoạn để lụa không bị kéo giãn
+    for(let i=1;i<n;i++){const a=P[i-1],b=P[i],l=b.distanceTo(a);if(l>d*1.02)b.sub(a).multiplyScalar(d*1.02/l).add(a);}
     const A=this.a.array;for(let i=0;i<n;i++){const p=P[i],tw=side+Math.sin(t*2.3+seed-i*.32)*.75,w=this.w*(.45+.55*Math.sin(Math.min(1,i/n*2.4)*PI/2))*(i>n-2?.6:1),cx=Math.cos(tw)*w,cy=Math.sin(tw)*w;A.set([p.x-cx,p.y-cy,p.z,p.x+cx,p.y+cy,p.z],i*6);}this.a.needsUpdate=true;}
 };
 /* Vệt sáng qua các điểm thế giới */

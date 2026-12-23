@@ -146,7 +146,7 @@ NK.rockMat = mat({
   vS=fract(m[3][0]*.13+m[3][2]*.071);gl_Position=projectionMatrix*viewMatrix*w;}`,
  fs:`varying vec3 vW,vN;varying float vS;void main(){
   vec3 n=normalize(vN);float d=length(vW-uCam);
-  if(d<7.5&&h21(gl_FragCoord.xy)>smoothstep(3.,7.5,d))discard; // đá sát ống kính tan dần
+  if(d<8.5&&d<4.+4.5*vn3(vW*.55))discard; // đá sát ống kính tan dần
   float a=vn3(vec3(vW.xz*.16,vW.y*.028)+vS*9.),b=vn3(vec3(vW.xz*.7,vW.y*.09));float s=a*.72+b*.28;
   float h=(vW.y-uSea)/78.;vec3 c=mix(uRockLo,uRockHi,smoothstep(.25,.85,h+(a-.5)*.7));
   float t=dot(n,normalize(vec3(.62,.42,.5)))*.5+.5+(s-.5)*.5;

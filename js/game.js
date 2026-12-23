@@ -259,7 +259,7 @@ const step=NK.step=raw=>{const frozen=G.st==='pause'||G.st==='photo';G.slow=damp
   // trận môn
   const Gt=W.gate;if(!frozen)Gt.cull(G.ps-30);for(const g of Gt.items){g.sc=damp(g.sc??1,g.done&&g.glow?1.7:1,5,dt);world(g.x,g.y,g.s,T1);mtx(T1.x,T1.y,T1.z,0,-Math.atan(dir(g.s))*.7,t*.35+g.s,g.sc,g.sc,g.sc,g.m);}Gt.sync(true);
   // quạ, mặt nạ
-  crowK.items=G.foes.filter(f=>f.k==='crow');for(const f of crowK.items){world(f.x,f.y,G.ps+f.r,T1);f.m=mtx(T1.x,T1.y,T1.z,.15,Math.sin(f.t*2)*.3,Math.cos(f.t*2.2)*.35,1.15,1.15,1.15,f.m);}crowK.sync(true);
+  crowK.items=G.foes.filter(f=>f.k==='crow');for(const f of crowK.items){const z=1.15*ss(-7,-2,f.r)+.001;/* nhỏ dần khi bay sát ống kính */world(f.x,f.y,G.ps+f.r,T1);f.m=mtx(T1.x,T1.y,T1.z,.15,Math.sin(f.t*2)*.3,Math.cos(f.t*2.2)*.35,z,z,z,f.m);}crowK.sync(true);
   for(const f of G.foes)if(f.m&&f.k==='mask'){world(f.x,f.y,G.ps+f.r,f.m.position);f.m.lookAt(cam.position);f.m.rotateZ(Math.sin(f.t*1.4)*.22);f.m.rotateY(Math.sin(f.t*.9)*.35);f.m.scale.setScalar(1.25+.25*(f.punch||0));f.m.material.uniforms.uHit.value=f.hit*.8;}
   // hạt sáng
   const K=W.glow,it=K.items=[];const put=(x,y,r,s,aT,aA,o)=>{if(it.length>=K.cap)return;world(x,y,G.ps+r,T1);o=o||{};o.m=o.m||new THREE.Matrix4();o.m.makeScale(s,s,s).setPosition(T1);o.aT=aT;o.aA=aA;it.push(o);};
