@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ngự Kiếm Phi Thăng</title>
+<meta name="claude:search" content="Game tu tiên cưỡi kiếm 3D trên trình duyệt: lái phi kiếm xuyên núi non, biển mây và trận môn, phóng kiếm trảm yêu, độ thiên kiếp qua năm cảnh giới từ Luyện Khí tới Hóa Thần. Đồ họa phong cách tranh sơn mài Việt Nam với then, son, vàng quỳ và vỏ trứng. Xianxia sword-flying rail shooter, endless flyer, cultivation game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-st="load">
+<canvas id="view" aria-label="Khung cảnh trò chơi"></canvas>
+
+<div id="hud">
+  <div class="tl"><div id="hp" role="img"></div><div id="realm"></div></div>
+  <div id="prog"><i></i></div>
+  <div class="tr"><div><b id="score">0</b><span id="combo"></span></div><button id="pz" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <button id="dash" class="seal" aria-label="Lướt"><i lang="zh-Hant">風</i><kbd>Shift</kbd></button>
+  <button id="ult" class="seal" aria-label="Vạn kiếm quy tông"><i lang="zh-Hant">萬</i><kbd>E</kbd></button>
+</div>
+<div id="toast" aria-live="polite"></div>
+<div id="hint"></div>
+<div id="splash"><i lang="zh-Hant"></i><b></b><span></span></div>
+
+<section class="panel" id="title">
+  <div class="col">
+    <h1>Ngự Kiếm<br>Phi Thăng</h1>
+    <p>Đạp phi kiếm qua biển mây, trảm yêu, vượt thiên kiếp. Năm cảnh giới, một đường lên trời.</p>
+    <div class="acts"><button id="play" class="main">Xuất kiếm</button><button id="cont" hidden></button></div>
+    <dl class="keys mouse"><div><dt>Chuột, WASD</dt><dd>lái kiếm</dd></div><div><dt>Chuột trái, Space</dt><dd>phóng kiếm</dd></div><div><dt>Shift</dt><dd>lướt</dd></div><div><dt>E</dt><dd>vạn kiếm</dd></div></dl>
+    <dl class="keys finger"><div><dt>Kéo ngón tay</dt><dd>lái kiếm</dd></div><div><dt>Ấn 風</dt><dd>lướt</dd></div><div><dt>Ấn 萬</dt><dd>vạn kiếm</dd></div></dl>
+    <div class="foot"><button id="snd" class="txt"></button><span id="best"></span></div>
+  </div>
+  <div class="stamp" lang="zh-Hant" aria-hidden="true">御劍<br>飛升</div>
+</section>
+
+<section class="panel mid" id="pause" hidden><div class="card"><h2>Tĩnh tọa</h2>
+  <button id="resume" class="main">Tiếp tục bay</button><button id="photoBtn">Ngắm cảnh</button><button id="snd2"></button><button id="goHome">Về sơn môn</button></div></section>
+<section class="panel mid" id="dead" hidden><div class="card"><h2>Thân tử đạo tiêu</h2><p id="deadStat"></p><p id="deadSub"></p>
+  <button id="retry" class="main"></button><button id="again">Tu lại từ đầu</button><button id="go2">Về sơn môn</button></div></section>
+<section class="panel low" id="choose" hidden><h2>Lĩnh ngộ một công pháp</h2><p id="nextName"></p><div id="spells"></div></section>
+<section class="panel" id="end" hidden><div class="col"><h2>Phi thăng</h2><p>Kiếp vân tan, cửa trời dát vàng mở ra trước mũi kiếm.</p><p id="endStat"></p>
+  <div class="acts"><button id="loop" class="main">Luân hồi, tu tiếp</button><button id="endHome">Về sơn môn</button></div></div></section>
+<button id="photoOut">Xong</button>
+<div id="load"><h1>Ngự Kiếm<br>Phi Thăng</h1><p>Đang mài vóc, dát vàng</p></div>
+<p id="nogl">Trình duyệt này chưa bật WebGL 2 nên chưa vẽ được cảnh 3D. Hãy thử Chrome, Edge, Safari hoặc Firefox bản mới.</p>
+<script src="vendor/three.min.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/models.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
